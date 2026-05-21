@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NomenClaw - Nomenclatura Química para Biólogos</title>
+    <style>
+        :root {
+            --reptile-green: #2d5016;
+            --reptile-light: #4a7c2e;
+            --sand: #f4e9c1;
+            --accent: #ff6b35;
+            --text: #2c3e2c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--sand) 0%, #e8f4d9 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: var(--reptile-green);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "🦎";
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.15;
+            top: 10px;
+            right: 20px;
+            animation: crawl 8s linear infinite;
+        }
+        
+        @keyframes crawl {
+            0% { transform: translateX(100px) rotate(0deg); }
+            50% { transform: translateX(-50px) rotate(5deg); }
+            100% { transform: translateX(100px) rotate(0deg); }
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.15);
+            border-left: 5px solid var(--reptile-light);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        
+        h2 {
+            color: var(--reptile-green);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--sand);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h3 {
+            color: var(--reptile-light);
+            margin: 1.2rem 0 0.8rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #fafafa;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: var(--reptile-green);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f0f7e9;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            background: #e8f4d9;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--reptile-green);
+        }
+        
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .bio-connection {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .bio-connection::before {
+            content: "🔬";
+            font-size: 1.3rem;
+        }
+        
+        .mnemonic {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-weight: 500;
+            text-align: center;
+            border: 2px dashed var(--accent);
+        }
+        
+        .practice-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .practice-card {
+            background: var(--sand);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .practice-card:hover {
+            border-color: var(--reptile-light);
+            transform: scale(1.03);
+        }
+        
+        .practice-card .answer {
+            display: none;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            color: var(--reptile-green);
+        }
+        
+        .practice-card.show-answer .answer {
+            display: block;
+        }
+        
+        .toggle-btn {
+            background: var(--reptile-light);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .toggle-btn:hover {
+            background: var(--reptile-green);
+        }
+        
+        .footer-note {
+            text-align: center;
+            padding: 2rem;
+            color: var(--reptile-green);
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .progress-tracker {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .progress-step {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.8rem;
+            text-align: center;
+            background: #eee;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .progress-step.active {
+            background: var(--reptile-green);
+            color: white;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 0.7rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🦎 NomenClaw</h1>
+        <p class="subtitle">Nomenclatura Química Inorgánica • Para Estudiantes de Biología</p>
+    </header>
+    
+    <div class="container">
+        <!-- Progress Tracker -->
+        <div class="progress-tracker">
+            <div class="progress-step active" onclick="showSection('conceptos')">1. Conceptos</div>
+            <div class="progress-step" onclick="showSection('oxidacion')">2. E.O.</div>
+            <div class="progress-step" onclick="showSection('nomenclatura')">3. Nomenclatura</div>
+            <div class="progress-step" onclick="showSection('familias')">4. Familias</div>
+            <div class="progress-step" onclick="showSection('practica')">5. Práctica</div>
+        </div>
+        
+        <!-- Section 1: Conceptos -->
+        <div id="conceptos" class="card section">
+            <h2>📋 Conceptos Fundamentales</h2>
+            <p><strong>Compuesto Químico:</strong> Sustancia pura formada por ≥2 elementos en proporción fija.</p>
+            
+            <h3>Clasificación por Enlace</h3>
+            <table>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Formación</th>
+                    <th>Enlace</th>
+                    <th>Ejemplos</th>
+                </tr>
+                <tr>
+                    <td><strong>Iónico</strong></td>
+                    <td>Metal + No Metal</td>
+                    <td>Transferencia e⁻</td>
+                    <td><span class="formula">NaCl</span>, <span class="formula">CaF₂</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Molecular</strong></td>
+                    <td>No Metal + No Metal</td>
+                    <td>Comparten e⁻</td>
+                    <td><span class="formula">CO₂</span>, <span class="formula">H₂O</span></td>
+                </tr>
+            </table>
+            
+            <div class="bio-connection">
+                <div>
+                    <strong>Conexión Biológica:</strong> Las membranas celulares usan compuestos iónicos (Na⁺, K⁺, Cl⁻) para el potencial de membrana. ¡La nomenclatura te ayuda a identificar estas especies!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 2: Estados de Oxidación -->
+        <div id="oxidacion" class="card section" style="display:none;">
+            <h2>🔢 Estados de Oxidación: Reglas Clave</h2>
+            <ol>
+                <li>Elemento libre = <strong>0</strong> (O₂, Na)</li>
+                <li>H = <strong>+1</strong> (excepto hidruros: -1)</li>
+                <li>O = <strong>-2</strong> (excepto peróxidos: -1)</li>
+                <li>Metales = positivos</li>
+                <li>Suma en compuesto neutro = <strong>0</strong></li>
+                <li>Suma en ion = carga del ion</li>
+            </ol>
+            
+            <div class="mnemonic">
+                🎵 <em>"Hidrógeno positivo, oxígeno negativo, la suma debe ser cero... ¡así de simple!"</em> 🎵
+            </div>
+            
+            <h3>Ejemplo Práctico: Calcular E.O. del Cr en K₂Cr₂O₇</h3>
+            <p>K = +1, O = -2</p>
+            <p>2(+1) + 2(Cr) + 7(-2) = 0</p>
+            <p>2 + 2Cr - 14 = 0 → 2Cr = 12 → <strong>Cr = +6</strong> ✅</p>
+        </div>
+        
+        <!-- Section 3: Nomenclatura -->
+        <div id="nomenclatura" class="card section" style="display:none;">
+            <h2>🏷️ Sistemas de Nomenclatura</h2>
+            
+            <h3>Cationes Comunes</h3>
+            <table>
+                <tr>
+                    <th>Ion</th>
+                    <th>Stock</th>
+                    <th>Clásica</th>
+                </tr>
+                <tr>
+                    <td>Fe²⁺</td>
+                    <td>Hierro(II)</td>
+                    <td>Ferroso</td>
+                </tr>
+                <tr>
+                    <td>Fe³⁺</td>
+                    <td>Hierro(III)</td>
+                    <td>Férrico</td>
+                </tr>
+                <tr>
+                    <td>Ca²⁺</td>
+                    <td>Calcio</td>
+                    <td>Calcio</td>
+                </tr>
+            </table>
+            
+            <div class="tip">
+                💡 <strong>Regla de oro:</strong> Si el metal tiene <em>un solo estado de oxidación</em> (Na⁺, Ca⁺², Mg⁺², Al⁺³), NO uses número romano en Stock.
+            </div>
+            
+            <h3>Aniones Poliatómicos Esenciales para Biología</h3>
+            <table>
+                <tr>
+                    <th>Fórmula</th>
+                    <th>Nombre</th>
+                    <th>Relevancia Biológica</th>
+                </tr>
+                <tr>
+                    <td><span class="formula">HCO₃⁻</span></td>
+                    <td>Bicarbonato</td>
+                    <td>Buffer sanguíneo</td>
+                </tr>
+                <tr>
+                    <td><span class="formula">PO₄³⁻</span></td>
+                    <td>Fosfato</td>
+                    <td>ATP, ADN, huesos</td>
+                </tr>
+                <tr>
+                    <td><span class="formula">NO₃⁻</span></td>
+                    <td>Nitrato</td>
+                    <td>Ciclo del nitrógeno</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Section 4: Familias de Compuestos -->
+        <div id="familias" class="card section" style="display:none;">
+            <h2>🧪 Familias de Compuestos</h2>
+            
+            <h3>Ácidos Oxácidos: La Fórmula Mágica ✨</h3>
+            <div class="mnemonic">
+                <strong>E.O. impar (+1,+3,+5,+7):</strong> H₁NMO₍ₓ₊₁₎/₂<br>
+                <strong>E.O. par (+2,+4,+6):</strong> H₂NMO₍y₊₂₎/₂<br>
+                <strong>P, As, Sb, B:</strong> H₃NMO₍z₊₃₎/₂
+            </div>
+            
+            <h3>Tabla de Ácidos del Cloro (Ejemplo Modelo)</h3>
+            <table>
+                <tr>
+                    <th>E.O.</th>
+                    <th>Fórmula</th>
+                    <th>Nombre</th>
+                    <th>Patrón</th>
+                </tr>
+                <tr>
+                    <td>+1</td>
+                    <td><span class="formula">HClO</span></td>
+                    <td>Ácido <strong>hipo</strong>clor<strong>oso</strong></td>
+                    <td>hipo- + -oso</td>
+                </tr>
+                <tr>
+                    <td>+3</td>
+                    <td><span class="formula">HClO₂</span></td>
+                    <td>Ácido clor<strong>oso</strong></td>
+                    <td>-oso</td>
+                </tr>
+                <tr>
+                    <td>+5</td>
+                    <td><span class="formula">HClO₃</span></td>
+                    <td>Ácido clór<strong>ico</strong></td>
+                    <td>-ico</td>
+                </tr>
+                <tr>
+                    <td>+7</td>
+                    <td><span class="formula">HClO₄</span></td>
+                    <td>Ácido <strong>per</strong>clór<strong>ico</strong></td>
+                    <td>per- + -ico</td>
+                </tr>
+            </table>
+            
+            <div class="bio-connection">
+                <div>
+                    <strong>H₂CO₃ en el cuerpo:</strong> CO₂ (óxido ácido) + H₂O → H₂CO₃ (ácido carbónico). Este equilibrio regula el pH sanguíneo. ¡Entender la nomenclatura te ayuda a rastrear estas transformaciones!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 5: Práctica Interactiva -->
+        <div id="practica" class="card section" style="display:none;">
+            <h2>🎯 Práctica Interactiva</h2>
+            <p>¡Haz clic en las tarjetas para revelar las respuestas!</p>
+            
+            <div class="practice-section">
+                <div class="practice-card" onclick="this.classList.toggle('show-answer')">
+                    <strong>¿Nombre de Fe₂O₃?</strong>
+                    <p style="font-size:0.9rem; margin:0.5rem 0;">(Stock)</p>
+                    <div class="answer">Óxido de hierro(III)</div>
+                    <button class="toggle-btn">Mostrar respuesta</button>
+                </div>
+                
+                <div class="practice-card" onclick="this.classList.toggle('show-answer')">
+                    <strong>¿Fórmula del ácido sulfúrico?</strong>
+                    <p style="font-size:0.9rem; margin:0.5rem 0;">(S: +6)</p>
+                    <div class="answer"><span class="formula">H₂SO₄</span></div>
+                    <button class="toggle-btn">Mostrar respuesta</button>
+                </div>
+                
+                <div class="practice-card" onclick="this.classList.toggle('show-answer')">
+                    <strong>¿Tipo de compuesto: Ca(OH)₂?</strong>
+                    <div class="answer">Hidróxido (base)</div>
+                    <button class="toggle-btn">Mostrar respuesta</button>
+                </div>
+                
+                <div class="practice-card" onclick="this.classList.toggle('show-answer')">
+                    <strong>¿E.O. del N en HNO₃?</strong>
+                    <div class="answer">+5</div>
+                    <button class="toggle-btn">Mostrar respuesta</button>
+                </div>
+            </div>
+            
+            <div class="tip" style="margin-top:1.5rem;">
+                🦎 <strong>Consejo de estudio:</strong> Crea tus propias tarjetas con compuestos relevantes para biología (HCO₃⁻, PO₄³⁻, NH₄⁺). ¡Aprenderás más rápido conectando con tu interés!
+            </div>
+        </div>
+        
+        <div class="footer-note">
+            <p>🦎 NomenClaw • Diseñado para estudiantes de Biología • "La nomenclatura es el lenguaje de la química, y tú ya hablas el lenguaje de la vida"</p>
+            <p style="margin-top:0.5rem; font-size:0.9rem;">💡 Tip: Estudia 20 min/día con esta página + repasa con flashcards físicas para mejor retención.</p>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update progress tracker
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize: show first section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('conceptos');
+        });
+    </script>
+</body>
+</html>
